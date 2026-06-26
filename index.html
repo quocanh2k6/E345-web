@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Learning Dashboard | Bài thực hành JavaScript</title>
+  <meta name="description" content="Bài thực hành JavaScript - Fetch API - Async/Await. Dashboard giáo dục hiện đại.">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+  <!-- Global Loader -->
+  <div id="global-loader" class="global-loader">
+    <div class="loader-content">
+      <div class="loader-logo"><i data-lucide="layout-dashboard" width="32" height="32"></i></div>
+      <div class="loader-spinner"></div>
+    </div>
+  </div>
+
+  <!-- Background -->
+  <div class="bg-glow">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- ==================== NAVIGATION ==================== -->
+  <nav class="navbar" id="navbar">
+    <a href="#" class="nav-brand">
+      <div class="logo-icon"><i data-lucide="layout-dashboard" width="18" height="18"></i></div>
+      E-Learning
+    </a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="#">Trang chủ</a></li>
+      <li><a href="#mod-zodiac">Cung Hoàng Đạo</a></li>
+      <li><a href="#mod-users">Người dùng</a></li>
+      <li><a href="#mod-residence">Cư trú</a></li>
+      <li><a href="#mod-weather">Thời tiết</a></li>
+      <li><a href="#student-info">Thông tin</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <i data-lucide="menu" width="22"></i>
+    </button>
+  </nav>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero container" id="hero">
+    <div class="hero-card">
+      <div class="hero-wave">👋</div>
+      <h1>E-Learning <span class="text-gradient">Dashboard</span></h1>
+      <div class="hero-subtitle">
+        Bài thực hành JavaScript <span class="dot"></span> Fetch API <span class="dot"></span> Async/Await
+      </div>
+      <div class="hero-actions">
+        <a href="#dashboard" class="btn btn-primary">
+          Bắt đầu <i data-lucide="arrow-down" width="16"></i>
+        </a>
+        <a href="https://github.com/quocanh2k6/E345-web.git" target="_blank" rel="noopener noreferrer"
+          class="btn btn-outline">
+          <i data-lucide="github" width="16"></i>Xem mã nguồn
+        </a>
+      </div>
+      <div class="hero-features">
+        <div class="hero-feat">
+          <span class="check"><i data-lucide="check" width="12"></i></span> 4 Module
+        </div>
+        <div class="hero-feat">
+          <span class="check"><i data-lucide="check" width="12"></i></span> Responsive
+        </div>
+        <div class="hero-feat">
+          <span class="check"><i data-lucide="check" width="12"></i></span> Fetch API
+        </div>
+        <div class="hero-feat">
+          <span class="check"><i data-lucide="check" width="12"></i></span> HTML / CSS / JS
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DASHBOARD (2×2) ==================== -->
+  <section class="dashboard container" id="dashboard">
+    <div class="section-label">Dashboard</div>
+    <div class="dash-grid">
+      <a href="#mod-zodiac" class="dash-card">
+        <div class="dash-icon">🔮</div>
+        <div class="dash-text">
+          <h3>Tra cứu Hoàng Đạo</h3>
+          <p>Tra cứu nhanh cung hoàng đạo</p>
+        </div>
+        <i data-lucide="chevron-right" width="18" class="dash-arrow"></i>
+      </a>
+      <a href="#mod-weather" class="dash-card">
+        <div class="dash-icon">🌤</div>
+        <div class="dash-text">
+          <h3>Tra cứu Thời tiết</h3>
+          <p>Thời tiết hiện tại theo thành phố</p>
+        </div>
+        <i data-lucide="chevron-right" width="18" class="dash-arrow"></i>
+      </a>
+      <a href="#mod-users" class="dash-card">
+        <div class="dash-icon">👥</div>
+        <div class="dash-text">
+          <h3>Danh sách Người dùng</h3>
+          <p>Danh sách thành viên hệ thống</p>
+        </div>
+        <i data-lucide="chevron-right" width="18" class="dash-arrow"></i>
+      </a>
+      <a href="#mod-residence" class="dash-card">
+        <div class="dash-icon">🏠</div>
+        <div class="dash-text">
+          <h3>Đăng ký Cư trú</h3>
+          <p>Biểu mẫu đăng ký thông tin</p>
+        </div>
+        <i data-lucide="chevron-right" width="18" class="dash-arrow"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- ==================== DIVIDER ==================== -->
+  <div class="section-divider" style="margin-top:48px"></div>
+
+  <!-- ==================== MODULE 1: ZODIAC ==================== -->
+  <section class="module container" id="mod-zodiac">
+    <div class="module-head">
+      <div class="module-tag"><i data-lucide="sparkles" width="14"></i> Module 01</div>
+      <h2>🔮 Tra cứu Cung Hoàng Đạo</h2>
+      <p>Nhập ngày, tháng, năm sinh để xác định cung hoàng đạo của bạn.</p>
+    </div>
+    <div class="panel">
+      <div class="panel-bar">
+        <div class="bar-left">
+          <div class="dots"><span class="d-r"></span><span class="d-y"></span><span class="d-g"></span></div>
+          <span class="bar-title">zodiac-lookup.js</span>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="zodiac-layout">
+          <div>
+            <div class="form-group">
+              <label>Nhập ngày sinh</label>
+              <div class="zodiac-inputs">
+                <div class="input-wrap">
+                  <i data-lucide="calendar" width="18"></i>
+                  <input type="number" class="form-input" id="zodiac-day" placeholder="Ngày" min="1" max="31">
+                </div>
+                <div class="input-wrap">
+                  <i data-lucide="calendar" width="18"></i>
+                  <input type="number" class="form-input" id="zodiac-month" placeholder="Tháng" min="1" max="12">
+                </div>
+                <div class="input-wrap">
+                  <i data-lucide="calendar" width="18"></i>
+                  <input type="number" class="form-input" id="zodiac-year" placeholder="Năm">
+                </div>
+              </div>
+            </div>
+            <button class="btn btn-primary" id="zodiac-btn" style="width:100%">
+              <i data-lucide="search" width="16"></i> Tra cứu Hoàng Đạo
+            </button>
+          </div>
+          <div class="zodiac-result" id="zodiac-result">
+            <div class="result-symbol">🌙</div>
+            <h3 style="color:var(--text-muted)">Chưa có dữ liệu</h3>
+            <p style="font-size:0.88rem">Nhập ngày sinh và nhấn tra cứu để xem kết quả.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ==================== MODULE 2: USERS ==================== -->
+  <section class="module container" id="mod-users">
+    <div class="module-head">
+      <div class="module-tag"><i data-lucide="users" width="14"></i> Module 02</div>
+      <h2>👥 Danh sách Người dùng</h2>
+      <p>Hiển thị và tìm kiếm danh sách người dùng. Dữ liệu sẽ được tải qua Fetch API.</p>
+    </div>
+    <div class="panel">
+      <div class="panel-bar">
+        <div class="bar-left">
+          <div class="dots"><span class="d-r"></span><span class="d-y"></span><span class="d-g"></span></div>
+          <span class="bar-title">random-user.js</span>
+        </div>
+        <button class="btn btn-outline btn-sm" id="user-reload">
+          <i data-lucide="refresh-cw" width="14"></i> Tải lại
+        </button>
+      </div>
+      <div class="panel-body">
+        <div class="users-bar">
+          <div class="input-wrap" style="flex:1">
+            <i data-lucide="search" width="18"></i>
+            <input type="text" class="form-input search-input" id="user-search" aria-label="Tìm kiếm người dùng"
+              placeholder="Tìm kiếm theo tên...">
+          </div>
+        </div>
+        <div class="users-grid" id="users-grid">
+          <!-- Loading Skeleton Placeholders -->
+          <div class="user-card">
+            <div class="skeleton" style="width:44px;height:44px;border-radius:50%;flex-shrink:0"></div>
+            <div class="user-info" style="flex:1">
+              <div class="skeleton" style="height:14px;width:70%;margin-bottom:8px"></div>
+              <div class="skeleton" style="height:11px;width:50%"></div>
+            </div>
+          </div>
+          <div class="user-card">
+            <div class="skeleton" style="width:44px;height:44px;border-radius:50%;flex-shrink:0"></div>
+            <div class="user-info" style="flex:1">
+              <div class="skeleton" style="height:14px;width:60%;margin-bottom:8px"></div>
+              <div class="skeleton" style="height:11px;width:45%"></div>
+            </div>
+          </div>
+          <div class="user-card">
+            <div class="skeleton" style="width:44px;height:44px;border-radius:50%;flex-shrink:0"></div>
+            <div class="user-info" style="flex:1">
+              <div class="skeleton" style="height:14px;width:75%;margin-bottom:8px"></div>
+              <div class="skeleton" style="height:11px;width:55%"></div>
+            </div>
+          </div>
+          <div class="user-card">
+            <div class="skeleton" style="width:44px;height:44px;border-radius:50%;flex-shrink:0"></div>
+            <div class="user-info" style="flex:1">
+              <div class="skeleton" style="height:14px;width:65%;margin-bottom:8px"></div>
+              <div class="skeleton" style="height:11px;width:40%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ==================== MODULE 3: RESIDENCE ==================== -->
+  <section class="module container" id="mod-residence">
+    <div class="module-head">
+      <div class="module-tag"><i data-lucide="home" width="14"></i> Module 03</div>
+      <h2>🏠 Đăng ký Thông tin Cư trú</h2>
+      <p>Biểu mẫu đăng ký lưu trú chuyên nghiệp với xác thực dữ liệu đầu vào.</p>
+    </div>
+    <div class="panel" style="max-width:780px;margin:0 auto">
+      <div class="panel-bar">
+        <div class="bar-left">
+          <div class="dots"><span class="d-r"></span><span class="d-y"></span><span class="d-g"></span></div>
+          <span class="bar-title">residence-form.js</span>
+        </div>
+      </div>
+      <div class="panel-body">
+        <form id="residence-form" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="res-name">Họ và tên</label>
+              <div class="input-wrap">
+                <i data-lucide="user" width="18"></i>
+                <input type="text" class="form-input" id="res-name" placeholder="Nguyễn Văn A">
+              </div>
+              <div class="validation-msg" id="msg-name"></div>
+            </div>
+            <div class="form-group">
+              <label for="res-cccd">Số CCCD / Hộ chiếu</label>
+              <div class="input-wrap">
+                <i data-lucide="credit-card" width="18"></i>
+                <input type="text" class="form-input" id="res-cccd" placeholder="079012345678">
+              </div>
+              <div class="validation-msg" id="msg-cccd"></div>
+            </div>
+            <div class="form-group">
+              <label for="res-dob">Ngày sinh</label>
+              <div class="input-wrap">
+                <i data-lucide="calendar" width="18"></i>
+                <input type="date" class="form-input" id="res-dob">
+              </div>
+              <div class="validation-msg" id="msg-dob"></div>
+            </div>
+            <div class="form-group">
+              <label for="res-gender">Giới tính</label>
+              <div class="input-wrap">
+                <i data-lucide="users" width="18"></i>
+                <select class="form-input" id="res-gender">
+                  <option value="">Chọn giới tính</option>
+                  <option value="nam">Nam</option>
+                  <option value="nu">Nữ</option>
+                  <option value="khac">Khác</option>
+                </select>
+              </div>
+              <div class="validation-msg" id="msg-gender"></div>
+            </div>
+            <div class="form-sep"></div>
+            <div class="form-group">
+              <label for="res-phone">Số điện thoại</label>
+              <div class="input-wrap">
+                <i data-lucide="phone" width="18"></i>
+                <input type="tel" class="form-input" id="res-phone" placeholder="0901 234 567">
+              </div>
+              <div class="validation-msg" id="msg-phone"></div>
+            </div>
+            <div class="form-group">
+              <label for="res-email">Email</label>
+              <div class="input-wrap">
+                <i data-lucide="mail" width="18"></i>
+                <input type="email" class="form-input" id="res-email" placeholder="email@example.com">
+              </div>
+              <div class="validation-msg" id="msg-email"></div>
+            </div>
+            <div class="form-sep"></div>
+            <div class="form-group form-full">
+              <label>Địa chỉ thường trú</label>
+              <div class="zodiac-inputs" style="margin-bottom:12px;">
+                <div class="input-wrap">
+                  <i data-lucide="map" width="18"></i>
+                  <select class="form-input" id="res-province" aria-label="Tỉnh, Thành phố">
+                    <option value="">Chọn Tỉnh / Thành phố</option>
+                  </select>
+                </div>
+                <div class="input-wrap">
+                  <i data-lucide="map" width="18"></i>
+                  <select class="form-input" id="res-district" aria-label="Quận, Huyện" disabled>
+                    <option value="">Chọn Quận / Huyện</option>
+                  </select>
+                </div>
+                <div class="input-wrap">
+                  <i data-lucide="map" width="18"></i>
+                  <select class="form-input" id="res-ward" aria-label="Phường, Xã" disabled>
+                    <option value="">Chọn Phường / Xã</option>
+                  </select>
+                </div>
+              </div>
+              <div class="input-wrap">
+                <i data-lucide="map-pin" width="18"></i>
+                <input type="text" class="form-input" id="res-address" aria-label="Số nhà, tên đường"
+                  placeholder="Số nhà, tên đường...">
+              </div>
+              <div class="validation-msg" id="msg-address"></div>
+            </div>
+            <div class="form-group form-full">
+              <label for="res-reason">Lý do đăng ký</label>
+              <div class="input-wrap">
+                <i data-lucide="file-text" width="18"></i>
+                <input type="text" class="form-input" id="res-reason" placeholder="Học tập, Công tác, Tạm trú...">
+              </div>
+              <div class="validation-msg" id="msg-reason"></div>
+            </div>
+            <div class="form-actions">
+              <button type="reset" class="btn btn-outline btn-sm">
+                <i data-lucide="rotate-ccw" width="14"></i> Đặt lại
+              </button>
+              <button type="submit" class="btn btn-primary">
+                <i data-lucide="check-circle" width="16"></i> Đăng ký Cư trú
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ==================== MODULE 4: WEATHER ==================== -->
+  <section class="module container" id="mod-weather">
+    <div class="module-head">
+      <div class="module-tag"><i data-lucide="cloud-sun" width="14"></i> Module 04</div>
+      <h2>🌤 Tra cứu Thời tiết</h2>
+      <p>Nhập tên thành phố để xem thông tin thời tiết hiện tại qua Weather API.</p>
+    </div>
+    <div class="panel" style="max-width:680px;margin:0 auto">
+      <div class="panel-bar">
+        <div class="bar-left">
+          <div class="dots"><span class="d-r"></span><span class="d-y"></span><span class="d-g"></span></div>
+          <span class="bar-title">weather-api.js</span>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="weather-bar">
+          <div class="input-wrap">
+            <i data-lucide="search" width="18"></i>
+            <input type="text" class="form-input search-input" id="weather-city" aria-label="Tìm kiếm thành phố"
+              placeholder="Nhập tên thành phố (vd: Hanoi)">
+          </div>
+          <button class="btn btn-primary" id="weather-btn">
+            <i data-lucide="search" width="16"></i> Tra cứu
+          </button>
+        </div>
+        <div class="weather-display" id="weather-result">
+          <div class="w-main">
+            <div class="w-icon">🌤</div>
+            <div class="w-temp text-gradient">--°C</div>
+            <div class="w-desc">Chưa có dữ liệu</div>
+          </div>
+          <div class="w-stats">
+            <div class="w-stat-item">
+              <div class="w-stat-icon hum"><i data-lucide="droplets" width="18"></i></div>
+              <div>
+                <div class="w-stat-label">Độ ẩm</div>
+                <div class="w-stat-value">--%</div>
+              </div>
+            </div>
+            <div class="w-stat-item">
+              <div class="w-stat-icon wnd"><i data-lucide="wind" width="18"></i></div>
+              <div>
+                <div class="w-stat-label">Tốc độ gió</div>
+                <div class="w-stat-value">-- km/h</div>
+              </div>
+            </div>
+            <div class="w-stat-item">
+              <div class="w-stat-icon vis"><i data-lucide="eye" width="18"></i></div>
+              <div>
+                <div class="w-stat-label">Tầm nhìn</div>
+                <div class="w-stat-value">-- km</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ==================== STUDENT INFO ==================== -->
+  <section class="about container" id="student-info">
+    <div class="section-label">Thông tin Sinh viên</div>
+    <div class="profile-card">
+      <div class="profile-avatar">
+        <img src="https://api.dicebear.com/7.x/notionists/svg?seed=Alex&backgroundColor=transparent" alt="Avatar">
+      </div>
+      <h3 class="profile-name">Nguyễn Lê Quốc Anh</h3>
+      <p class="profile-role">Sinh viên Mạng máy tính và truyền thông dữ liệu</p>
+      <div class="profile-meta">
+        <div class="p-meta"><i data-lucide="hash" width="15"></i> MSSV: 093206007948</div>
+        <div class="p-meta"><i data-lucide="book-open" width="15"></i> Lớp: 012012103105</div>
+        <div class="p-meta"><i data-lucide="graduation-cap" width="15"></i> Môn: Lập trình Web</div>
+        <div class="p-meta"><i data-lucide="mail" width="15"></i> anhnql7948@ut.edu.vn</div>
+        <div class="p-meta"><i data-lucide="github" width="15"></i>https://github.com/quocanh2k6</div>
+      </div>
+      <div class="profile-socials">
+        <a href="#" class="soc-btn" aria-label="Email" title="Email"><i data-lucide="mail" width="16"></i></a>
+        <a href="#" class="soc-btn" aria-label="GitHub" title="GitHub"><svg width="16" height="16" viewBox="0 0 24 24"
+            fill="currentColor">
+            <path
+              d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+          </svg></a>
+        <a href="#" class="soc-btn" aria-label="Facebook" title="Facebook"><svg width="16" height="16"
+            viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+          </svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+          </svg></a>
+        <a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+          </svg></a>
+        <a href="#"><i data-lucide="mail" width="18"></i></a>
+      </div>
+      <p>&copy; 2026 E-Learning Dashboard · Bài thực hành JavaScript — Fetch API — Async/Await</p>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <a href="#hero" class="back-top" title="Lên đầu trang">
+    <i data-lucide="chevron-up" width="20"></i>
+  </a>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script>lucide.createIcons();</script>
+  <script type="module" src="js/script.js"></script>
+</body>
+
+</html>
